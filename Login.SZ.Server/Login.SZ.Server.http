@@ -1,0 +1,6 @@
+@Login.SZ.Server_HostAddress = http://localhost:5015
+
+GET {{Login.SZ.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
