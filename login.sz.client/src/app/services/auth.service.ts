@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { ConfigService } from './config.service';
 import { ToastrService } from 'ngx-toastr';
+import { RegisterModel } from '../models/register.model';
 
 export interface LoginModel {
   email: string;
@@ -30,23 +31,41 @@ export class AuthService {
     this.baseUrl = this.config.getApiUrl();
   }
 
+  register(registerModel: RegisterModel): Observable<UserDto> {
+    return this.http.post<UserDto>(`${this.baseUrl}/accounts/register`, registerModel)
+      .pipe(
+        tap({
+          next: () => {
+            this.toastr.success('Registration successful!');
+          },
+          error: (error) => {
+            if (error.status === 400) {
+              this.toastr.error(error.error || 'Registration failed');
+            } else {
+              this.toastr.error('An error occurred during registration', 'Error');
+            }
+          }
+        })
+      );
+  }
+
   login(loginModel: LoginModel): Observable<UserDto> {
     return this.http.post<UserDto>(`${this.baseUrl}/accounts/login`, loginModel)
       .pipe(
         tap({
           next: (response) => {
-   if (!response.requiresVerification) {
-        this.toastr.success('Welcome back!', 'Login Successful');
+            if (!response.requiresVerification) {
+              this.toastr.success('Welcome back!', 'Login Successful');
             } else {
-     this.toastr.warning('Please verify your email address', 'Verification Required');
-}
-     },
+              this.toastr.warning('Please verify your email address', 'Verification Required');
+            }
+          },
           error: (error) => {
             if (error.status === 401) {
-          this.toastr.error('Invalid email or password', 'Login Failed');
+              this.toastr.error('Invalid email or password', 'Login Failed');
             } else {
-       this.toastr.error('An error occurred during login', 'Error');
-   }
+              this.toastr.error('An error occurred during login', 'Error');
+            }
           }
         })
       );

@@ -169,3 +169,4 @@ F:\Login.SZ\Login.SZ\Login.SZ.Server\obj\Debug\net8.0\refint\Login.SZ.Server.dll
 F:\Login.SZ\Login.SZ\Login.SZ.Server\obj\Debug\net8.0\Login.SZ.Server.pdb
 F:\Login.SZ\Login.SZ\Login.SZ.Server\obj\Debug\net8.0\Login.SZ.Server.genruntimeconfig.cache
 F:\Login.SZ\Login.SZ\Login.SZ.Server\obj\Debug\net8.0\ref\Login.SZ.Server.dll
+F:\Login.SZ\Login.SZ\Login.SZ.Server\obj\Debug\net8.0\Login.SZ.Server.sourcelink.json

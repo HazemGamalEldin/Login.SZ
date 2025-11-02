@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Login.SZ.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d4af85af3616032eaadd769013f97811bf9622c7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Login.SZ.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Login.SZ.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

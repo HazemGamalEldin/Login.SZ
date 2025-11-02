@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService, LoginModel } from './services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  template: '<router-outlet></router-outlet>'
 })
 export class AppComponent implements OnInit {
   loginModel: LoginModel = {
@@ -13,7 +13,10 @@ export class AppComponent implements OnInit {
   };
   errorMessage: string = '';
 
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   ngOnInit() {}
 
@@ -25,6 +28,7 @@ export class AppComponent implements OnInit {
           return;
         }
         localStorage.setItem('token', response.token);
+        this.router.navigate(['/']);
       },
       error: (error) => {
         console.error('Login error', error);

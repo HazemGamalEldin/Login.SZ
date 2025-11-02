@@ -1,0 +1,42 @@
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="card">
+      <div class="card-body">
+      <h3 class="card-title text-center mb-4">Register</h3>
+       <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+    <div class="mb-3">
+         <label for="displayName" class="form-label">Display Name</label>
+           <input type="text" class="form-control" id="displayName" 
+       [(ngModel)]="registerModel.displayName" 
+     name="displayName" required minlength="2">
+     </div>
+        <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+   <input type="email" class="form-control" id="email" 
+       [(ngModel)]="registerModel.email" 
+   name="email" required email>
+     </div>
+     <div class="mb-3">
+                 <label for="password" class="form-label">Password</label>
+       <input type="password" class="form-control" id="password" 
+       [(ngModel)]="registerModel.password" 
+   name="password" required 
+              pattern="(?=^.{6,10}$)(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+]).*$"
+           title="Password must have 1 Uppercase, 1 Lowercase, 1 number, 1 non alphanumeric and at least 6 characters">
+                <small class="form-text text-muted">
+   Password must have at least 6 characters, 1 uppercase, 1 lowercase, 1 number, and 1 special character
+          </small>
+       </div>
+   <button type="submit" class="btn btn-primary w-100" [disabled]="!registerForm.form.valid">
+          Register
+           </button>
+       <div class="text-center mt-3">
+     <a routerLink="/login">Already have an account? Login</a>
+     </div>
+</form>
+  </div>
+ </div>
+   </div>
+    </div>
+</div>

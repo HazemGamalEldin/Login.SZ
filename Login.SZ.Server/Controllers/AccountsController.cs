@@ -33,12 +33,25 @@ namespace Login.SZ.Server.Controllers
             _dbContext = dbContext;
         }
 
+        [HttpPost("register")]
+        public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
+        {
+            if (await _userService.CheckEmailExistAsync(registerDto.Email))
+            {
+                return BadRequest("Email address is already in use");
+            }
+
+            var user = await _userService.RegisterAsync(registerDto);
+            if (user == null) return BadRequest("Problem registering user");
+
+            return Ok(user);
+        }
 
         [HttpPost("login")]
         public async Task<ActionResult<UserDto>> Login(LoginDto loginDto)
         {
             var user = await _userService.LoginAsync(loginDto);
-            if (user is null) return Unauthorized( (StatusCodes.Status401Unauthorized));
+            if (user is null) return Unauthorized((StatusCodes.Status401Unauthorized));
 
             // If user requires verification, return a special response
             if (user.RequiresVerification)
@@ -53,19 +66,17 @@ namespace Login.SZ.Server.Controllers
             return Ok(user);
         }
 
-  
-    
         [Authorize]
         [HttpGet("GetCurrentUser")]
         public async Task<ActionResult<UserDto>> GetCurrentUser()
         {
             var userEmail = User.FindFirstValue(ClaimTypes.Email);
 
-            if (userEmail is null) return BadRequest(new (StatusCodes.Status400BadRequest));
+            if (userEmail is null) return BadRequest(new(StatusCodes.Status400BadRequest));
 
             var user = await _userManager.FindByEmailAsync(userEmail);
 
-            if (user is null) return BadRequest(new (StatusCodes.Status400BadRequest));
+            if (user is null) return BadRequest(new(StatusCodes.Status400BadRequest));
 
             return Ok(new UserDto()
             {
@@ -74,7 +85,5 @@ namespace Login.SZ.Server.Controllers
                 Token = await _tokenService.CreateTokenAsync(user, _userManager)
             });
         }
-
-
     }
 }
